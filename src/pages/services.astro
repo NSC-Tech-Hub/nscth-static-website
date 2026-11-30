@@ -39,13 +39,15 @@ import { services } from "../data/services";
   <!-- ─── SERVICES ────────────────────────────────────────────── -->
   <Section background="dark" class="border-t border-white/10">
     <Container>
-      <div class="flex flex-col gap-20 sm:gap-24">
+      <div class="flex flex-col gap-10 sm:gap-12">
         {
           services.map((service, index) => (
             <ServiceRow
               eyebrow={service.eyebrow}
               title={service.title}
               description={service.description}
+              imageSrc={service.image}
+              imageAlt={service.imageAlt}
               reverse={index % 2 === 0}
             />
           ))

@@ -3,6 +3,8 @@ export interface Service {
   icon: string;
   title: string;
   description: string;
+  image?: string;
+  imageAlt?: string;
 }
 
 export const services: Service[] = [

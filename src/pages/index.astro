@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Container from "../components/Container.astro";
 import Gallery from "../components/Gallery.astro";
 import ServiceRow from "../components/ServiceRow.astro";
+import { galleryItems } from "../data/gallery";
 import { services } from "../data/services";
 ---
 
@@ -11,28 +12,16 @@ import { services } from "../data/services";
   description="The technical engine for Bridge to Tech at North Seattle College."
 >
   <!-- ─── HERO ────────────────────────────────────────────────── -->
-  <section class="relative overflow-hidden">
-    <!-- Hero background image placeholder. No photo/graphic has been
-           provided yet — replace this div with a real <img> pointing
-           at /images/hero/<file> once an asset is ready. -->
-    <div
-      class="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-950 to-black"
-    >
-    </div>
-
-    <!-- Dark overlay for text readability -->
-    <div class="absolute inset-0 bg-slate-950/60"></div>
-
+  <section class="relative overflow-hidden bg-slate-950 bg-[radial-gradient(ellipse_at_top_left,rgba(37,99,235,0.2),transparent_65%)]">
     <!-- Grid overlay -->
     <div
+      aria-hidden="true"
       class="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:48px_48px] sm:bg-[size:72px_72px]"
     >
     </div>
 
-    <Container
-      class="relative pt-10 pb-4 sm:pt-12 sm:pb-6"
-    >
-      <div class="ml-auto w-full max-w-xl text-left sm:max-w-2xl">
+    <Container class="relative py-16 sm:py-24">
+      <div class="max-w-4xl">
         <h1
           class="mt-2 max-w-4xl text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-7xl"
         >
@@ -48,7 +37,7 @@ import { services } from "../data/services";
           student-led digital solutions at North Seattle College.
         </p>
 
-        <div class="mt-8 flex justify-end sm:mt-10">
+        <div class="mt-8 sm:mt-10">
           <a
             href="/contact"
             class="inline-block rounded-lg bg-blue-600 px-6 py-3 text-center font-semibold text-white transition hover:-translate-y-0.5 hover:bg-blue-500 hover:shadow-lg hover:shadow-blue-500/25"
@@ -200,6 +189,5 @@ import { services } from "../data/services";
     </Container>
   </section>
 
-  <!-- Reusable Gallery Component -->
-  <Gallery />
+  <Gallery items={galleryItems} />
 </BaseLayout>

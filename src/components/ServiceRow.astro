@@ -23,30 +23,24 @@ const {
 
 <div
   class:list={[
-    "grid gap-10 items-center lg:grid-cols-2 lg:gap-16",
-    reverse && "lg:[&>*:first-child]:order-2",
+    imageSrc ? "grid items-center gap-10 lg:grid-cols-2 lg:gap-16" : "max-w-2xl",
+    imageSrc && reverse && "lg:[&>*:first-child]:order-2",
     className,
   ]}
   {...rest}
 >
-  <div
-    class="aspect-video w-full overflow-hidden rounded-2xl border border-white/10 bg-white/5"
-  >
-    {
-      imageSrc ? (
+  {
+    imageSrc && (
+      <div class="aspect-video w-full overflow-hidden rounded-2xl border border-white/10 bg-white/5">
         <img
           src={imageSrc}
           alt={imageAlt}
           class="h-full w-full object-cover"
           loading="lazy"
         />
-      ) : (
-        <div class="flex h-full w-full items-center justify-center">
-          <span class="text-sm text-white/40">Image coming soon</span>
-        </div>
-      )
-    }
-  </div>
+      </div>
+    )
+  }
 
   <div>
     {

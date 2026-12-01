@@ -1,3 +1,4 @@
+
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
@@ -18,19 +19,44 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 
     <section class="contact-layout">
       <aside class="contact-info self-start space-y-4 leading-relaxed text-slate-300">
+
+        <!-- NSC Tech Hub Logo -->
+        <div class="flex justify-center rounded-xl border border-white/10 bg-slate-950 p-6">
+          <img
+            src="/Logo.webp"
+            alt="NSC Tech Hub logo"
+            width="768"
+            height="512"
+            class="h-auto w-full max-w-64 object-contain sm:max-w-80"
+          />
+        </div>
+
         <h2 class="text-2xl font-bold text-white">Get Involved</h2>
+
         <p>
           Tell us what you’d like to work on or how we can help. The Tech Hub
           team will review your message and use the email address you provide
           to follow up.
         </p>
+
         <p>
           If you can’t use the form, email
-          <a class="break-all text-blue-300 underline" href="mailto:nsc.ad.bas@gmail.com">nsc.ad.bas@gmail.com</a>.
+          <a
+            class="break-all text-blue-300 underline"
+            href="mailto:nsc.ad.bas@gmail.com"
+          >
+            nsc.ad.bas@gmail.com
+          </a>.
         </p>
+
         <p>
           To explore our projects and find ways to contribute, visit the
-          <a class="text-blue-300 underline" href="https://github.com/NSC-Tech-Hub">NSC Tech Hub on GitHub</a>.
+          <a
+            class="text-blue-300 underline"
+            href="https://github.com/NSC-Tech-Hub"
+          >
+            NSC Tech Hub on GitHub
+          </a>.
         </p>
       </aside>
 
@@ -68,22 +94,54 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 
         <div class="honeypot" aria-hidden="true" inert>
           <label for="website">Website</label>
-          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          <input
+            id="website"
+            name="website"
+            type="text"
+            tabindex="-1"
+            autocomplete="off"
+          />
         </div>
 
         {turnstileSiteKey ? (
-          <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-action="contact"></div>
+          <div
+            class="cf-turnstile"
+            data-sitekey={turnstileSiteKey}
+            data-action="contact"
+          ></div>
         ) : (
-          <p>Contact verification is unavailable. Please try again later.</p>
+          <p>
+            Contact verification is unavailable. Please try again later.
+          </p>
         )}
 
-        <button disabled={!turnstileSiteKey} type="submit" id="submit-btn">Send Message</button>
+        <button
+          disabled={!turnstileSiteKey}
+          type="submit"
+          id="submit-btn"
+        >
+          Send Message
+        </button>
 
-        <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
+        <p
+          id="status"
+          class="status"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        ></p>
       </form>
     </section>
   </div>
-  {turnstileSiteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+
+  {turnstileSiteKey && (
+    <script
+      is:inline
+      src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+      async
+      defer
+    ></script>
+  )}
 </BaseLayout>
 
 <script>
@@ -91,10 +149,18 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
   const status = document.getElementById("status");
   const button = document.getElementById("submit-btn");
 
-  if (form instanceof HTMLFormElement && status && button instanceof HTMLButtonElement) {
+  if (
+    form instanceof HTMLFormElement &&
+    status &&
+    button instanceof HTMLButtonElement
+  ) {
     const idleLabel = button.textContent;
 
-    function showStatus(region: HTMLElement, message: string, state?: "success" | "error") {
+    function showStatus(
+      region: HTMLElement,
+      message: string,
+      state?: "success" | "error"
+    ) {
       region.classList.toggle("text-green-400", state === "success");
       region.classList.toggle("text-red-400", state === "error");
       region.textContent = message;
@@ -102,12 +168,18 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
+
       if (button.disabled) return;
 
       const fields = new FormData(form);
       const token = fields.get("cf-turnstile-response");
+
       if (!token) {
-        showStatus(status, "Please complete the verification before sending.", "error");
+        showStatus(
+          status,
+          "Please complete the verification before sending.",
+          "error"
+        );
         return;
       }
 
@@ -126,27 +198,46 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
       try {
         const response = await fetch("/api/contact", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+          },
           body: JSON.stringify(payload),
         });
 
         if (response.ok) {
           form.reset();
-          showStatus(status, "Message sent successfully!", "success");
+
+          showStatus(
+            status,
+            "Message sent successfully!",
+            "success"
+          );
         } else {
           const data = await response.json().catch(() => null);
-          const message = typeof data?.error === "string" && data.error
-            ? data.error
-            : "Something went wrong. Please try again.";
+
+          const message =
+            typeof data?.error === "string" && data.error
+              ? data.error
+              : "Something went wrong. Please try again.";
+
           showStatus(status, message, "error");
         }
       } catch {
-        showStatus(status, "Network error. Please try again.", "error");
+        showStatus(
+          status,
+          "Network error. Please try again.",
+          "error"
+        );
       } finally {
         button.textContent = idleLabel;
         button.disabled = false;
+
         // Tokens are single-use, including after downstream failures.
-        (window as Window & { turnstile?: { reset: () => void } }).turnstile?.reset();
+        (
+          window as Window & {
+            turnstile?: { reset: () => void };
+          }
+        ).turnstile?.reset();
       }
     });
   }

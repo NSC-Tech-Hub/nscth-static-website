@@ -12,7 +12,7 @@ const { name, role, bio, image } = Astro.props;
 <article class="flex gap-4">
 
   <!-- Picture box — standalone bordered box -->
-  <div class="shrink-0 w-36 h-36 border border-white/20 bg-white/5 flex items-center justify-center rounded-sm">
+ <div class="shrink-0 w-24 h-24 sm:w-36 sm:h-36 border border-white/20 bg-white/5 flex items-center justify-center rounded-sm">
     {image ? (
       <img
         src={image}
@@ -37,3 +37,5 @@ const { name, role, bio, image } = Astro.props;
   </div>
 
 </article>
+
+

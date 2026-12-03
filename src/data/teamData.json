@@ -36,6 +36,12 @@
         "role": "Student Developer",
         "bio": "Yisakor Mirany is a student in the BAS Application Development program at North Seattle College with a passion for software engineering, web development, and emerging technologies. He has gained hands-on experience through his internship with CodeDay Labs, contributing to open-source projects and collaborating with developers to improve real-world applications. He enjoys building creative solutions, exploring new technologies, and strengthening his programming and problem-solving skills. Through NSC Tech Hub, he aims to expand his technical expertise, collaborate with other developers, and prepare for a successful career in software engineering.",
         "image": "/images/team/yisakor-mirany.jpg"
+      },
+       {
+        "name": "William Anderson",
+        "role": "Student Developer",
+        "bio": "William Anderson is a student in the Bachelor of Applied Science (BAS) Application Development program at North Seattle College, with a strong interest in software engineering, full-stack development, and emerging technologies.\n\nWilliam enjoys building innovative solutions, developing practical web applications, and exploring technologies that solve real-world problems. He is continuously strengthening his programming, analytical, and problem-solving skills while expanding his experience in modern software development.\n\nThrough NSC Tech Hub, William hopes to collaborate with fellow developers, contribute to meaningful projects, share knowledge, and continue developing the technical skills needed for a successful career in software engineering.",
+        "image": "/images/team/willy.jpg"
       }
     ]
   }

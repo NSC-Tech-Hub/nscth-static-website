@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import TeamCard from "../components/TeamCard.astro";
-import teamData from "../data/teamData.json";
+import { teamSections } from "../data/teamData";
 ---
 
 <BaseLayout title="Our Team | NSC Tech Hub" description="Meet the students building and running NSC Tech Hub at North Seattle College.">
@@ -13,7 +13,7 @@ import teamData from "../data/teamData.json";
       </h1>
     </header>
 
-    {teamData.map((group) => (
+    {teamSections.filter((group) => group.members.length > 0).map((group) => (
       <section class="mb-12">
 
         <!-- Full-width rule first, then label right-aligned below it -->
@@ -22,6 +22,9 @@ import teamData from "../data/teamData.json";
           <h2 class="text-right text-lg font-bold text-white mt-2">
             {group.section}
           </h2>
+          {group.subtitle && (
+            <p class="text-right text-sm text-white/50">{group.subtitle}</p>
+          )}
         </div>
 
         <div class="flex flex-col gap-4">
@@ -29,8 +32,10 @@ import teamData from "../data/teamData.json";
             <TeamCard
               name={member.name}
               role={member.role}
+              department={member.department}
               bio={member.bio}
               image={member.image}
+              imageAlt={member.imageAlt}
             />
           ))}
         </div>

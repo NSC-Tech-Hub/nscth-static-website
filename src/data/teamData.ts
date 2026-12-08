@@ -19,7 +19,16 @@ export const teamSections: TeamSection[] = [
   {
     section: "Faculty & Leadership",
     subtitle: "Faculty advisors and program directors guiding NSC Tech Hub.",
-    members: [],
+    members: [
+      {
+        name: "Biruk Beyene",
+        role: "Software Engineer & Teaching Assistant",
+        department: "Technical",
+        bio: "Biruk Beyene is a software engineer who builds secure, well-tested web, mobile, and desktop applications, from data model and API design through deployment. With a core stack of TypeScript, React, Next.js, NestJS, and PostgreSQL, Biruk also applies AI to practical problems through agentic workflows, local language models, and Model Context Protocol (MCP) integrations. As a Teaching Assistant at North Seattle College, Biruk mentors capstone teams on application architecture and database security and teaches data structures and algorithms. Biruk holds a Bachelor of Applied Science in Application Development from North Seattle College.",
+        image: "/images/team/biruk-beyene.jpg",
+        imageAlt: "Photo of Biruk Beyene",
+      },
+    ],
   },
   {
     section: "Program Management",

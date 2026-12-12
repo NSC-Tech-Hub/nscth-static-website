@@ -8,17 +8,19 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
   title="Contact | NSC Tech Hub"
   description="Get in touch with NSC Tech Hub at North Seattle College."
 >
-  <div class="contact-page">
-    <section class="hero">
-      <h1>Interested in Working with the Tech Hub?</h1>
-      <p>
+  <div class="min-h-screen bg-[#050816] px-4 py-16 text-white">
+    <section class="mx-auto mb-16 max-w-[900px] text-center">
+      <h1 class="mb-4 text-[clamp(2.5rem,6vw,5rem)] font-extrabold leading-[1.1]">
+        Interested in Working with the Tech Hub?
+      </h1>
+      <p class="mx-auto max-w-[700px] text-[1.1rem] leading-[1.7] text-slate-300">
         The North Seattle Tech Hub is always looking to connect with new people.
         If you are interested, please fill out the form below.
       </p>
     </section>
 
-    <section class="contact-layout">
-      <aside class="contact-info self-start space-y-4 leading-relaxed text-slate-300">
+    <section class="mx-auto grid max-w-[1100px] grid-cols-1 gap-8 md:grid-cols-2">
+      <aside class="self-start space-y-4 rounded-[20px] border border-white/10 bg-white/5 p-8 leading-relaxed text-slate-300">
         <div class="flex justify-center rounded-xl border border-white/10 bg-slate-950 p-6">
           <img
             src="/Logo.webp"
@@ -54,8 +56,11 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
         </p>
       </aside>
 
-      <form class="contact-form" id="contact-form">
-        <label for="name">Name</label>
+      <form
+        class="flex flex-col rounded-[20px] border border-white/10 bg-white/5 p-8"
+        id="contact-form"
+      >
+        <label for="name" class="mb-2 font-bold">Name</label>
         <input
           id="name"
           name="name"
@@ -64,9 +69,10 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
           required
           maxlength="100"
           autocomplete="name"
+          class="mb-[1.2rem] rounded-[12px] border border-white/15 bg-slate-950 p-4 text-white placeholder:text-slate-400 focus:border-blue-500 focus:outline-none"
         />
 
-        <label for="email">Email</label>
+        <label for="email" class="mb-2 font-bold">Email</label>
         <input
           id="email"
           name="email"
@@ -75,18 +81,21 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
           required
           maxlength="254"
           autocomplete="email"
+          class="mb-[1.2rem] rounded-[12px] border border-white/15 bg-slate-950 p-4 text-white placeholder:text-slate-400 focus:border-blue-500 focus:outline-none"
         />
 
-        <label for="message">Message</label>
+        <label for="message" class="mb-2 font-bold">Message</label>
         <textarea
           id="message"
           name="message"
           maxlength="2000"
           rows="6"
           placeholder="Type your message"
-          required></textarea>
+          required
+          class="mb-[1.2rem] rounded-[12px] border border-white/15 bg-slate-950 p-4 text-white placeholder:text-slate-400 focus:border-blue-500 focus:outline-none"
+        ></textarea>
 
-        <div class="honeypot" aria-hidden="true" inert>
+        <div class="hidden" aria-hidden="true" inert>
           <label for="website">Website</label>
           <input
             id="website"
@@ -104,7 +113,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
             data-action="contact"
           ></div>
         ) : (
-          <p>
+          <p class="text-slate-300">
             Contact verification is unavailable. Please try again later.
           </p>
         )}
@@ -113,13 +122,14 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
           disabled={!turnstileSiteKey}
           type="submit"
           id="submit-btn"
+          class="mt-4 cursor-pointer rounded-[12px] bg-blue-600 p-4 font-bold text-white transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:bg-blue-900 disabled:text-slate-200"
         >
           Send Message
         </button>
 
         <p
           id="status"
-          class="status"
+          class="mt-4 text-[0.9rem]"
           role="status"
           aria-live="polite"
           aria-atomic="true"
@@ -225,100 +235,3 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
     });
   }
 </script>
-
-<style>
-  .honeypot {
-    display: none;
-  }
-
-  .contact-page {
-    min-height: 100vh;
-    background: #050816;
-    color: white;
-    padding: 4rem 1rem;
-  }
-
-  .hero {
-    max-width: 900px;
-    margin: 0 auto 4rem;
-    text-align: center;
-  }
-
-  .hero h1 {
-    font-size: clamp(2.5rem, 6vw, 5rem);
-    line-height: 1.1;
-    margin-bottom: 1rem;
-    font-weight: 800;
-  }
-
-  .hero p {
-    color: #cbd5e1;
-    font-size: 1.1rem;
-    line-height: 1.7;
-    max-width: 700px;
-    margin: auto;
-  }
-
-  .contact-layout {
-    max-width: 1100px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-  }
-
-  .contact-info,
-  .contact-form {
-    background: #0f172a;
-    border-radius: 20px;
-    padding: 2rem;
-    border: 1px solid #1e293b;
-  }
-
-  .contact-form {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .contact-form label {
-    margin-bottom: 0.5rem;
-    font-weight: 700;
-  }
-
-  .contact-form input,
-  .contact-form textarea {
-    margin-bottom: 1.2rem;
-    padding: 1rem;
-    border-radius: 12px;
-    border: 1px solid #334155;
-    background: #020617;
-    color: white;
-  }
-
-  .contact-form button {
-    padding: 1rem;
-    border: none;
-    border-radius: 12px;
-    background: #2563eb;
-    color: white;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .contact-form button:disabled {
-    background: #1e3a8a;
-    color: #e2e8f0;
-    cursor: not-allowed;
-  }
-
-  .status {
-    margin-top: 1rem;
-    font-size: 0.9rem;
-  }
-
-  @media (max-width: 768px) {
-    .contact-layout {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>

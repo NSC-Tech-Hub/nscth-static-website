@@ -28,7 +28,7 @@ Follow the steps below to run the project locally.
 
 Make sure you have the following installed:
 
-- Node.js, LTS version recommended
+- Node.js 22.12.0 or newer
 - npm or yarn
 
 You can check your versions with:
@@ -59,25 +59,40 @@ http://localhost:4321
 
 ### 🏗️ Project Structure
 
-Basic project structure:
-
+```text
+.github/
+.vscode/
+functions/
+public/
+scripts/
 src/
   components/
+  data/
   layouts/
   pages/
   styles/
+tests/
+```
 
 ### Folder Purpose
 
-components/  Reusable UI sections, like headers, footers, and cards
-layouts/     Shared page layouts
-pages/       Website routes and pages
-styles/      Global styles and Tailwind CSS setup
+- `.github/` contains GitHub workflows and issue templates.
+- `.vscode/` contains recommended extensions and launch settings for VS Code.
+- `functions/` contains Cloudflare Pages Functions, including the contact form API.
+- `public/` contains static files served as-is, including images, favicons, and `robots.txt`.
+- `scripts/` contains repository utilities, including the script that generates the social sharing image.
+- `src/` contains the Astro site source.
+  - `src/components/` contains reusable UI such as headers, footers, and cards.
+  - `src/data/` contains TypeScript data for navigation, services, the team, and the gallery.
+  - `src/layouts/` contains shared page layouts.
+  - `src/pages/` defines the site's routes and pages.
+  - `src/styles/` contains global styles and Tailwind CSS setup.
+- `tests/` contains automated tests. Run them with `npm test`.
 
 ### 🌐 Deployment
 
-This project is planned to be deployed using Cloudflare Pages.
-When deployment is configured, the site should auto-deploy when changes are pushed to the main branch.
+The site runs on Cloudflare Pages. Merges to `main` automatically deploy to production.
+[View the live site](https://nsctechhub.com).
 
 ### 🤝 Contributing
 

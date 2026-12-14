@@ -6,9 +6,34 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="border-t border-white/10 bg-slate-950 pb-8">
-  <Container class="py-8 text-sm text-slate-400">
+  <Container class="py-10 text-sm text-slate-400">
+    {/* Newsletter Signup Section */}
     <div
-      class="flex flex-col gap-6 md:flex-row md:items-start md:justify-between"
+      class="flex flex-col items-center justify-between gap-6 border-b border-white/10 pb-8 md:flex-row md:items-center"
+    >
+      <div class="max-w-md text-center md:text-left">
+        <h2 class="text-base font-semibold text-white">
+          Subscribe to the NSC Tech Hub Newsletter
+        </h2>
+        <p class="mt-1 text-slate-400">
+          Get updates on upcoming workshops, student projects, and tech events
+          at North Seattle College.
+        </p>
+      </div>
+
+      <div class="w-full max-w-md overflow-hidden">
+        <iframe
+          src="https://nsctechhub.substack.com/embed?transparent=1"
+          title="Subscribe to the NSC Tech Hub Substack newsletter"
+          loading="lazy"
+          height="150"
+          class="w-full border-0 bg-transparent"
+        ></iframe>
+      </div>
+    </div>
+
+    <div
+      class="mt-8 flex flex-col gap-6 md:flex-row md:items-start md:justify-between"
     >
       <p class="text-center leading-relaxed md:text-left">
         © {year} NSC Tech Hub. Built by Students at North Seattle College.

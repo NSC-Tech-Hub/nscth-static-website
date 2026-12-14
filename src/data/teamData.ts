@@ -19,7 +19,16 @@ export const teamSections: TeamSection[] = [
   {
     section: "Faculty & Leadership",
     subtitle: "Faculty advisors and program directors guiding NSC Tech Hub.",
-    members: [],
+    members: [
+    {
+        name: "Taylor Papke",
+        role: "Application Development Instructor & Faculty Lead",
+        department: "Technical",
+        bio: "Taylor Papke is an Application Development Instructor at North Seattle College and serves as Faculty Lead for the NSC Tech Hub, teaching courses in data science and capstone practicum. An NSC BAS alumnus currently pursuing his M.S. in Computer Science at Georgia Tech, he mentors cross-disciplinary student teams across engineering, business, and design to bridge classroom fundamentals with real-world product development.",
+        image: "/images/team/taylor-papke.jpg",
+        imageAlt: "Photo of Taylor Papke",
+      },
+],
   },
   {
     section: "Program Management",
